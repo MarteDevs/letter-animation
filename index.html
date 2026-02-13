@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Musa - Marco Polo</title>
+    <!-- Google Fonts: Cinzel, Special Elite, Great Vibes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Special+Elite&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Overlay Inicial (Sobre cerrado) -->
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <h1 class="titulo-intro">Para Ti</h1>
+            <p class="subtitulo-intro">Un verso olvidado en el tiempo...</p>
+            <button id="btn-start">Romper el Sobre</button>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="typewriter-sound" loop>
+        <source src="assets/audio/typewriter.mp3" type="audio/mpeg">
+        <!-- Fallback si no hay audio local -->
+    </audio>
+
+    <div class="paper-container" id="carta">
+        <div class="header-decor">
+            <span class="adorno-floral">❦</span>
+        </div>
+        
+        <div id="typed-strings" style="display:none;">
+            <p>
+                ^1000
+                Pequeña señorita mía,<br>
+                ¿por qué esconder el afecto tras el miedo o la vergüenza?<br>
+                No dudes.<br>
+                Mi corazón es una habitación dispuesta,<br>
+                con la puerta entornada,<br>
+                esperando solo a escucharte.<br><br>
+
+                Me gusta cómo intentas darle forma a lo que sientes.<br>
+                Me gusta cuando escribes para mí,<br>
+                cuando las palabras se vuelven un puente entre nosotros.<br>
+                Amo esos momentos.<br><br>
+
+                Usas palabras complejas,<br>
+                te detienes en la belleza del trazo y del pensamiento;<br>
+                eso solo confirma la luz que tienes dentro.<br>
+                Tu forma de pensar es una geografía<br>
+                que quiero recorrer con calma.<br><br>
+
+                Permíteme ser el único que guarde ese secreto.<br>
+                Déjame ser el testigo de tu afecto,<br>
+                el único que sepa cómo se siente el calor de tu voz<br>
+                cuando nadie más escucha.<br><br>
+
+                Déjame ser el único para ti,<br>
+                y permíteme demostrarte, sin prisa y sin miedo,<br>
+                cuánto me gustas.<br>
+                En este mundo de ruidos pesados,<br>
+                que nuestro afecto sea lo único que permanezca en silencio,<br>
+                solo para nosotros.<br><br>
+                <span class="firma">Marco Polo</span>
+            </p>
+        </div>
+        
+        <span id="typed" class="typewriter-text"></span>
+
+        <div id="container-sello">
+            <button id="btn-pdf" class="sello-lacre" title="Guardar recuerdo">
+                MP
+            </button>
+            <p class="instruccion">Sellar con lacre</p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
