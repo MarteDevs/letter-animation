@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Inicializar partículas
     createParticles();
+    
+    // Poner fecha actual
+    setFecha();
 
     // Manejador del botón inicial (Romper el Sobre)
     btnStart.addEventListener('click', () => {
@@ -173,5 +176,12 @@ document.addEventListener('DOMContentLoaded', () => {
             
             particlesContainer.appendChild(particle);
         }
+    }
+
+    function setFecha() {
+        const fechaEl = document.getElementById('fecha-carta');
+        const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
+        const fecha = new Date().toLocaleDateString('es-ES', opciones);
+        fechaEl.textContent = `Perú, ${fecha}`; 
     }
 });

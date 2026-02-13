@@ -23,9 +23,60 @@ body {
     -ms-overflow-style: none;
 }
 
-/* Ocultar barra de scroll (Chrome, Safari, Opera) */
-body::-webkit-scrollbar {
-    display: none;
+/* Media Queries para Responsividad (Móvil) */
+@media (max-width: 768px) {
+    .paper-container {
+        width: 90%;
+        padding: 30px 20px; /* Reducir padding lateral */
+        margin: 20px auto; /* Un poco de margen vertical */
+        min-height: 80vh;
+    }
+
+    .typewriter-text {
+        font-size: 1.1rem; /* Texto un poco más pequeño */
+        line-height: 1.5;
+    }
+
+    /* Ajustar letra capital en móvil */
+    .typewriter-text::first-letter {
+        font-size: 2.8rem;
+        margin-right: 5px;
+        margin-top: 2px;
+    }
+
+    .titulo-intro {
+        font-size: 2rem; /* Título de intro más pequeño */
+    }
+
+    .subtitulo-intro {
+        font-size: 1rem;
+        padding: 0 20px; /* Evitar que toque bordes */
+    }
+
+    #btn-start {
+        padding: 10px 25px;
+        font-size: 1rem;
+    }
+
+    .sello-lacre {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem; /* Ajustar tamaño de fuente del sello */
+    }
+
+    .fecha-manuscrita {
+        font-size: 1.2rem;
+        margin-bottom: 5px;
+    }
+
+    .adorno-floral {
+        font-size: 2rem;
+    }
+    
+    .firma {
+        font-size: 1.8rem;
+        margin-top: 20px;
+    }
 }
 
 /* Intro Overlay */
@@ -107,6 +158,17 @@ body::-webkit-scrollbar {
 .header-decor {
     text-align: center;
     margin-bottom: 30px;
+    position: relative;
+}
+
+.fecha-manuscrita {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5rem;
+    color: var(--color-ink);
+    opacity: 0.7;
+    text-align: right;
+    margin-bottom: 10px;
+    transform: rotate(-1deg);
 }
 
 .adorno-floral {
