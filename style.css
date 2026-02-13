@@ -14,8 +14,18 @@ body {
     align-items: center;
     min-height: 100vh;
     margin: 0;
-    overflow: hidden; /* Prevent scrolling initially */
+    overflow-x: hidden; /* Evitar scroll horizontal */
+    /* overflow: hidden; Eliminado para permitir scroll cuando crezca */
     font-family: 'Cinzel', serif;
+    
+    /* Ocultar barra de scroll (Firefox, IE, Edge) */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+/* Ocultar barra de scroll (Chrome, Safari, Opera) */
+body::-webkit-scrollbar {
+    display: none;
 }
 
 /* Intro Overlay */
@@ -31,6 +41,7 @@ body {
     align-items: center;
     z-index: 1000;
     transition: opacity 1s ease-in-out;
+    overflow: hidden; /* Asegurar que el overlay no tenga scroll */
 }
 
 .intro-content {

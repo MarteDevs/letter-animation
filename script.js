@@ -12,6 +12,9 @@ document.addEventListener('DOMContentLoaded', () => {
         // 1. Ocultar Overlay
         introOverlay.style.opacity = '0';
         
+        // Habilitar scroll en el cuerpo una vez iniciada la experiencia
+        document.body.style.overflowY = 'auto';
+
         // Desvanecer música de fondo si la hubiera, o preparar audio
         if(audio) {
             audio.volume = 0.5; // Ajustar volumen si es necesario
@@ -42,15 +45,29 @@ document.addEventListener('DOMContentLoaded', () => {
             // Callback: Antes de empezar a escribir una cadena
             preStringTyped: (arrayPos, self) => {
                 playTypingSound();
+                scrollToBottom();
             },
             
+            // Durante la escritura (para mantener el foco)
+            onStringTyped: (arrayPos, self) => {
+                scrollToBottom();
+            },
+
             // Callback: Al terminar de escribir TODO
             onComplete: (self) => {
                 stopTypingSound();
                 // Ocultar cursor para limpieza visual final
                 document.querySelector('.typed-cursor').style.display = 'none';
                 showSeal();
+                scrollToBottom(); // Asegurar ver el sello
             }
+        });
+    }
+
+    function scrollToBottom() {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
         });
     }
 
