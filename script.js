@@ -118,6 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const sealContainer = document.getElementById('container-sello');
         sealContainer.style.opacity = '1';
         sealContainer.style.pointerEvents = 'auto'; // Permitir clicks
+        
+        // Efecto de corazones al aparecer el sello
+        const rect = sealContainer.getBoundingClientRect();
+        createHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
     }
 
     // Configuración para generar PDF
@@ -184,5 +188,77 @@ document.addEventListener('DOMContentLoaded', () => {
         const opciones = { year: 'numeric', month: 'long', day: 'numeric' };
         const fecha = new Date().toLocaleDateString('es-ES', opciones);
         fechaEl.textContent = `Perú, ${fecha}`; 
+    }
+
+    // --- Efectos Visuales Adicionales ---
+
+    // 1. Rastro de destellos al mover el mouse
+    document.addEventListener('mousemove', function(e) {
+        if (Math.random() < 0.1) { // No saturar, solo a veces
+            createSparkle(e.clientX, e.clientY);
+        }
+    });
+
+    function createSparkle(x, y) {
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        
+        // Posición
+        sparkle.style.left = `${x}px`;
+        sparkle.style.top = `${y}px`;
+        
+        // Tamaño aleatorio
+        const size = Math.random() * 4 + 2;
+        sparkle.style.width = `${size}px`;
+        sparkle.style.height = `${size}px`;
+        
+        document.body.appendChild(sparkle);
+        
+        // Limpiar
+        setTimeout(() => {
+            sparkle.remove();
+        }, 1000);
+    }
+
+    // 2. Explosión de corazones
+    function createHeartBurst(x, y) {
+        const colors = ['#e63946', '#ffb703', '#fb8500', '#8ecae6', '#d4af37'];
+        const heartCount = 30;
+        
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-burst');
+            heart.innerHTML = '❤';
+            
+            // Posición inicial
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            
+            // Color aleatorio
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            
+            // Dirección aleatoria
+            const angle = Math.random() * 360;
+            const distance = Math.random() * 150 + 50;
+            const tx = Math.cos(angle * Math.PI / 180) * distance;
+            const ty = Math.sin(angle * Math.PI / 180) * distance;
+            const rot = Math.random() * 720 - 360; // Rotación loca
+            
+            // Variables CSS para la animación
+            heart.style.setProperty('--tx', `${tx}px`);
+            heart.style.setProperty('--ty', `${ty}px`);
+            heart.style.setProperty('--rot', `${rot}deg`);
+            
+            // Tamaño aleatorio
+            const scale = Math.random() * 0.5 + 0.8;
+            heart.style.transform = `scale(${scale})`;
+
+            document.body.appendChild(heart);
+            
+            // Limpiar
+            setTimeout(() => {
+                heart.remove();
+            }, 1500);
+        }
     }
 });

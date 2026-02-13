@@ -141,8 +141,9 @@ body {
     min-height: 70vh;
     padding: 60px;
     box-shadow: 
-        0 0 50px rgba(0,0,0,0.5),
-        inset 0 0 80px rgba(0,0,0,0.05); /* Sutil sombra interna para textura */
+        0 0 60px rgba(197, 160, 89, 0.2), /* Dorado suave externo */
+        0 0 30px rgba(0,0,0,0.5),
+        inset 0 0 80px rgba(197, 160, 89, 0.1); /* Dorado suave interno */
     position: relative;
     border-radius: 2px;
     opacity: 0; /* Oculto inicialmente */
@@ -175,6 +176,12 @@ body {
     font-size: 2.5rem;
     color: var(--color-gold);
     display: block;
+    animation: latido 3s infinite ease-in-out;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; text-shadow: 0 0 10px var(--color-gold); }
 }
 
 /* Typewriter Text */
@@ -248,4 +255,34 @@ body {
     color: #888;
     text-transform: uppercase;
     letter-spacing: 1px;
+}
+
+/* Sparkles & Hearts Animation */
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    background-color: var(--color-gold);
+    border-radius: 50%;
+    z-index: 1000;
+    box-shadow: 0 0 10px 2px var(--color-gold);
+    animation: fadeOut 1s forwards;
+}
+
+.heart-burst {
+    position: absolute;
+    color: #e63946;
+    font-size: 20px;
+    pointer-events: none;
+    z-index: 1000;
+    animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes burst {
+    0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(1.5) rotate(var(--rot)); opacity: 0; }
 }
