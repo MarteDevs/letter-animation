@@ -3,9 +3,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const introOverlay = document.getElementById('intro-overlay');
     const paperContainer = document.getElementById('carta');
     const audio = document.getElementById('typewriter-sound');
+    const bgMusic = document.getElementById('bg-music');
     
     // Referencia a la instancia de Typed
     let typed;
+
+    // Inicializar partículas
+    createParticles();
 
     // Manejador del botón inicial (Romper el Sobre)
     btnStart.addEventListener('click', () => {
@@ -14,6 +18,23 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Habilitar scroll en el cuerpo una vez iniciada la experiencia
         document.body.style.overflowY = 'auto';
+
+        // Iniciar música de fondo suavemente
+        if(bgMusic) {
+            bgMusic.volume = 0;
+            bgMusic.play().then(() => {
+                // Fade in
+                let vol = 0;
+                const interval = setInterval(() => {
+                    if (vol < 0.4) {
+                        vol += 0.05;
+                        bgMusic.volume = vol;
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 200);
+            }).catch(e => console.log("Audio autoplay blocked", e));
+        }
 
         // Desvanecer música de fondo si la hubiera, o preparar audio
         if(audio) {
@@ -122,4 +143,35 @@ document.addEventListener('DOMContentLoaded', () => {
             btnPdf.innerText = originalText;
         });
     });
+
+    // Función para crear partículas
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles-js');
+        const particleCount = 20; // Número de partículas
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Posición aleatoria inicial
+            const x = Math.random() * 100;
+            const y = Math.random() * 100;
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 5 + 2; // Entre 2px y 7px
+            
+            // Duración y retraso aleatorios
+            const duration = Math.random() * 20 + 10; // Entre 10s y 30s
+            const delay = Math.random() * 5;
+            
+            particle.style.left = `${x}%`;
+            particle.style.top = `${y}%`;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `-${delay}s`; // Negativo para que empiecen ya en movimiento
+            
+            particlesContainer.appendChild(particle);
+        }
+    }
 });

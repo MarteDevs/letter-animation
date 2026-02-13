@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Special+Elite&family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="particles.css">
 </head>
 <body>
 
@@ -24,8 +25,13 @@
     <!-- Audio Element -->
     <audio id="typewriter-sound" loop>
         <source src="assets/audio/typewriter.mp3" type="audio/mpeg">
-        <!-- Fallback si no hay audio local -->
     </audio>
+    <audio id="bg-music" loop>
+        <source src="assets/audio/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Particles Container -->
+    <div id="particles-js"></div>
 
     <div class="paper-container" id="carta">
         <div class="header-decor">
