@@ -117,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showSeal() {
         const sealContainer = document.getElementById('container-sello');
         sealContainer.style.opacity = '1';
+        sealContainer.style.pointerEvents = 'auto'; // Permitir clicks
     }
 
     // Configuración para generar PDF
