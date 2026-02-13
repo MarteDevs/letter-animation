@@ -60,13 +60,25 @@ document.addEventListener('DOMContentLoaded', () => {
             // Damos un pequeño respiro para que el usuario enfoque el papel
             setTimeout(initTyped, 800);
         }, 1000);
-        // 3. Pétalos al hacer click
-    document.addEventListener('click', (e) => {
-        // Evitar si es click en botón o enlace
-        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') return;
+        // 3. Pétalos al hacer click o tocar
+    const handlePetal = (x, y) => {
+        // Evitar si es sobre botón o enlace
+        const el = document.elementFromPoint(x, y);
+        if (el && (el.tagName === 'BUTTON' || el.tagName === 'A')) return;
         
-        createFallingPetal(e.clientX, e.clientY);
-    });
+        createFallingPetal(x, y);
+    };
+
+    document.addEventListener('click', (e) => handlePetal(e.clientX, e.clientY));
+    
+    // Soporte táctil mejorado para pétalos
+    document.addEventListener('touchstart', (e) => {
+        // Solo un pétalo por toque para no saturar
+        if (e.touches.length > 0) {
+             const touch = e.touches[0];
+             handlePetal(touch.clientX, touch.clientY);
+        }
+    }, {passive: true});
 
     function createFallingPetal(x, y) {
         const petal = document.createElement('div');
@@ -90,6 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
     function enableTiltEffect() {
+        // Efecto para Mouse (Desktop)
         document.addEventListener('mousemove', (e) => {
             const x = e.clientX / window.innerWidth;
             const y = e.clientY / window.innerHeight;
@@ -100,6 +113,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
             paperContainer.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
         });
+
+        // Efecto para Giroscopio (Móvil)
+        if (window.DeviceOrientationEvent) {
+            window.addEventListener('deviceorientation', (event) => {
+                if (!event.gamma || !event.beta) return;
+
+                // Gamma: Izquierda/Derecha (-90 a 90)
+                // Beta: Adelante/Atrás (-180 a 180)
+                
+                // Limitamos y suavizamos
+                const rotateY = Math.min(Math.max(event.gamma / 5, -10), 10); // Max 10 grados
+                const rotateX = Math.min(Math.max((event.beta - 45) / 5, -10), 10); // Centrado en 45 grados (sostener normal)
+
+                paperContainer.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+        }
     }
 
     function initTyped() {
