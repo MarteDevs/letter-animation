@@ -49,11 +49,58 @@ document.addEventListener('DOMContentLoaded', () => {
             // 2. Mostrar Papel con animación
             paperContainer.classList.add('visible');
             
+            // Habilitar efecto Tilt después de la animación de entrada
+            setTimeout(() => {
+                // Ajustar transición para suavidad en el tilt
+                paperContainer.style.transition = 'transform 0.1s ease-out';
+                enableTiltEffect();
+            }, 1500);
+
             // 3. Iniciar Typed.js después de que el papel aparezca
             // Damos un pequeño respiro para que el usuario enfoque el papel
             setTimeout(initTyped, 800);
         }, 1000);
+        // 3. Pétalos al hacer click
+    document.addEventListener('click', (e) => {
+        // Evitar si es click en botón o enlace
+        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A') return;
+        
+        createFallingPetal(e.clientX, e.clientY);
     });
+
+    function createFallingPetal(x, y) {
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.left = `${x}px`;
+        petal.style.top = `${y}px`;
+        
+        // Color aleatorio entre rojos y rosas
+        const colors = ['#e63946', '#ffccd5', '#ffb7b2', '#ff4d6d'];
+        petal.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Rotación inicial aleatoria
+        petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+        
+        document.body.appendChild(petal);
+        
+        setTimeout(() => {
+            petal.remove();
+        }, 4000); // Duración de la caída
+    }
+});
+
+    function enableTiltEffect() {
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            // Rango de rotación: -2 a 2 grados (muy sutil)
+            const rotateY = (x - 0.5) * 4; 
+            const rotateX = (0.5 - y) * 4;
+
+            paperContainer.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+    }
 
     function initTyped() {
         typed = new Typed('#typed', {
